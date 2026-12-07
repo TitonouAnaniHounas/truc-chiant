@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import confetti from 'canvas-confetti'
-import { ArrowDown, ArrowLeft, ArrowRight, Music2, Pause, Play, Volume2 } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, Music2, Pause, Play } from 'lucide-react'
 import { birthday } from './data'
 import { Photo } from './components/StoryPrimitives.jsx'
 
@@ -94,24 +94,24 @@ function App() {
     <AnimatePresence mode="wait">
       {slide === -1 && <motion.section key="opening" className="scene opening-scene" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -12 }} transition={transition}>
         <div className="opening-mark">H.</div><span className="date-label">{birthday.dateLabel}</span>
-        <h1>Quelque chose<br /><em>t’attend.</em></h1>
+        <h1><motion.span className="reveal-word" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .08, ...transition }}>{birthday.ui.openingTitleLead}</motion.span><br /><motion.em className="reveal-word" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .24, ...transition }}>{birthday.ui.openingTitleAccent}</motion.em></h1>
         <p>{birthday.ui.openingLabel}</p>
         <button className="primary-button" onClick={start}>{birthday.ui.openingButton} <ArrowRight size={17} /></button>
-        <span className="opening-foot">POUR {birthday.fullName}</span>
+        <span className="opening-foot">{birthday.ui.openingFooterPrefix} {birthday.fullName}</span>
       </motion.section>}
 
       {slide >= 0 && <motion.section key={`slide-${slide}`} className={`scene story-scene slide-${slide}`} onClick={event => { if (Date.now() - lastTouchAt.current < 550 || event.target.closest('button, .lightbox, .gallery-track')) return; move(event.clientX < window.innerWidth * .45 ? -1 : 1) }} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={transition}>
         <div className="scene-inner">
           {slide === 0 && <section className="cover-layout">
             <div className="cover-photo"><Photo photo={hero} alt={birthday.ui.coverAlt} className="cover-image" /><span className="photo-index">{birthday.dateLabel}</span></div>
-            <div className="cover-copy"><span className="section-label">{birthday.ui.coverEyebrow}</span><h1>Joyeux<br /><em>anniversaire,</em><br />{birthday.name}.</h1><p>{birthday.coverSubtitle}</p><button className="text-link" onClick={() => move(1)}>{birthday.ui.continue} <ArrowDown size={15} /></button></div>
+            <div className="cover-copy"><span className="section-label">{birthday.ui.coverEyebrow}</span><h1><motion.span className="reveal-word" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .08, ...transition }}>{birthday.ui.coverTitleLead}</motion.span><br /><motion.em className="reveal-word" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .2, ...transition }}>{birthday.ui.coverTitleAccent}</motion.em><br /><motion.span className="reveal-word" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .32, ...transition }}>{birthday.name}.</motion.span></h1><p>{birthday.coverSubtitle}</p><button className="text-link" onClick={() => move(1)}>{birthday.ui.continue} <ArrowDown size={15} /></button></div>
           </section>}
 
           {slide === 1 && <section className="numbers-layout"><span className="section-label">{birthday.ui.threeFacts}</span><h2>{birthday.statsTitle}</h2><div className="number-list">{birthday.stats.map((stat, i) => <motion.article key={stat.label} className="number-row" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ ...transition, delay: i * .16 }}><span className="number-value">{stat.value}</span><div><h3>{stat.label}</h3><p>{stat.note}</p></div></motion.article>)}</div><span className="margin-caption">{birthday.ui.statsFootnote}</span></section>}
 
           {slide === 2 && <section className="gallery-layout"><div className="gallery-heading"><span className="section-label">{birthday.ui.galleryEyebrow}</span><h2>{birthday.galleryTitle}</h2><p>{birthday.ui.galleryDescription}</p></div>
             {gallery.length > 0 ? <><div className="gallery-track" onTouchStart={event => { event.stopPropagation(); galleryTouch.current = event.touches[0].clientX }} onTouchEnd={event => { event.stopPropagation(); if (galleryTouch.current === null) return; const delta = event.changedTouches[0].clientX - galleryTouch.current; if (Math.abs(delta) > 40) setGalleryIndex(i => (i + (delta < 0 ? 1 : -1) + gallery.length) % gallery.length); galleryTouch.current = null }}>
-              {[-1, 0, 1].map(offset => { const index = (galleryIndex + offset + gallery.length) % gallery.length; const photo = gallery[index]; return <button key={`${photo.index}-${offset}`} className={`gallery-photo gallery-photo-${offset === 0 ? 'active' : offset < 0 ? 'prev' : 'next'}`} onClick={() => offset === 0 ? setLightbox(index) : setGalleryIndex(index)} aria-label={offset === 0 ? birthday.ui.galleryPhotoAlt : birthday.ui.galleryNextAlt}><Photo photo={photo} alt={birthday.captions[photo.index] || `Souvenir ${index + 1}`} /><span className="photo-caption">{birthday.captions[photo.index] || `Souvenir ${String(index + 1).padStart(2, '0')}`}</span></button> })}
+              {[-1, 0, 1].map(offset => { const index = (galleryIndex + offset + gallery.length) % gallery.length; const photo = gallery[index]; const caption = birthday.captions[photo.index] || `${birthday.ui.galleryCaptionPrefix} ${String(index + 1).padStart(2, '0')}`; return <button key={`${photo.index}-${offset}`} className={`gallery-photo gallery-photo-${offset === 0 ? 'active' : offset < 0 ? 'prev' : 'next'}`} onClick={() => offset === 0 ? setLightbox(index) : setGalleryIndex(index)} aria-label={offset === 0 ? birthday.ui.galleryPhotoAlt : birthday.ui.galleryNextAlt}><Photo photo={photo} alt={caption} /><span className="photo-caption">{caption}</span></button> })}
             </div><div className="gallery-controls"><button aria-label={birthday.ui.photoPrevious} onClick={() => setGalleryIndex(i => (i - 1 + gallery.length) % gallery.length)}><ArrowLeft size={18} /></button><span>{String(galleryIndex + 1).padStart(2, '0')} <i>/</i> {String(gallery.length).padStart(2, '0')}</span><button aria-label={birthday.ui.photoNext} onClick={() => setGalleryIndex(i => (i + 1) % gallery.length)}><ArrowRight size={18} /></button></div></> : <div className="empty-gallery">{birthday.ui.emptyGallery} <code>src/assets/photos/</code>.</div>}
           </section>}
 
@@ -120,17 +120,17 @@ function App() {
           {slide === 4 && <section className="note-layout"><span className="section-label">{birthday.ui.noteEyebrow}</span><h2>{birthday.noteHeading}</h2><motion.article className="note-card" initial={{ opacity: 0, rotate: 1.5, y: 16 }} animate={{ opacity: 1, rotate: 0, y: 0 }} transition={transition}><div className="note-topline">{birthday.ui.noteDate}</div><div className="note-rule" /><p>{birthday.note}</p><span className="note-signature">{birthday.author}</span><span className="note-seal">H</span></motion.article></section>}
 
           {slide === 5 && <section className="final-layout">
-            <div className="final-backdrop">{closingPhotos.map((photo, i) => <Photo key={photo.index} photo={photo} alt="Souvenir" className={i === finalIndex ? 'final-photo visible' : 'final-photo'} />)}</div>
+            <div className="final-backdrop">{closingPhotos.map((photo, i) => <Photo key={photo.index} photo={photo} alt={birthday.ui.memoryAlt} className={i === finalIndex ? 'final-photo visible' : 'final-photo'} />)}</div>
             <div className="final-shade" />
             <div className="final-content"><span className="section-label">{birthday.ui.finalEyebrow}</span><h2>{birthday.finalMessage}</h2><div className={`cake ${candlesOut ? 'blown' : ''}`} role="img" aria-label={candlesOut ? birthday.ui.candlesOut : birthday.ui.candlesOn}><div className="cake-candles"><i /><i /><i /></div><div className="cake-tier cake-top" /><div className="cake-tier cake-bottom" /><div className="cake-plate" /></div>
               {!candlesOut ? <button className="primary-button" onClick={blow}>{birthday.ui.blow}</button> : <><p className="birthday-line">{birthday.ui.birthday}</p><button className="replay-button" onClick={replay}><Play size={15} /> {birthday.ui.replay}</button></>}
-              <span className="final-credit">{birthday.author} · 08.12.2026</span></div>
+              <span className="final-credit">{birthday.author} · {birthday.footerDateLabel}</span></div>
           </section>}
         </div>
       </motion.section>}
     </AnimatePresence>
 
-    {slide >= 0 && <footer className="story-footer"><button onClick={() => move(-1)} disabled={slide === 0} aria-label={birthday.ui.previous}><ArrowLeft size={18} /></button><span>{String(slide + 1).padStart(2, '0')} <i>—</i> {String(slideCount).padStart(2, '0')}</span><button onClick={() => move(1)} disabled={slide === slideCount - 1} aria-label={birthday.ui.next}>{slide === slideCount - 1 ? <Volume2 size={18} /> : <ArrowRight size={18} />}</button></footer>}
+    {slide >= 0 && <footer className="story-footer"><button onClick={() => move(-1)} disabled={slide === 0} aria-label={birthday.ui.previous}><ArrowLeft size={18} /></button><span>{String(slide + 1).padStart(2, '0')} <i>—</i> {String(slideCount).padStart(2, '0')}</span><button onClick={() => move(1)} disabled={slide === slideCount - 1} aria-label={birthday.ui.next}><ArrowRight size={18} /></button></footer>}
 
     <AnimatePresence>{lightbox !== null && gallery[lightbox] && <motion.div className="lightbox" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setLightbox(null)}><button className="lightbox-close" onClick={() => setLightbox(null)} aria-label={birthday.ui.close}>×</button><Photo photo={gallery[lightbox]} alt={birthday.captions[gallery[lightbox].index] || birthday.ui.memoryAlt} /></motion.div>}</AnimatePresence>
   </main>
