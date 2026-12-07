@@ -35,6 +35,8 @@ jobs:
           SITE_BASE_PATH: /${{ github.event.repository.name }}/
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Envoyer les fichiers
         uses: actions/upload-pages-artifact@v3
         with:
