@@ -84,7 +84,14 @@ const CONTENT = {
   playlist: {
     label: "Bande-son",
     title: "Quelques *morceaux*",
-    tracks: []
+    tracks: [
+      { title: "Happy Birthday", artist: "Bebi Philip", src: "01-happy-birthday.mp3", note: "Le morceau de circonstance." },
+      { title: "Celebration", artist: "Kool & The Gang", src: "02-celebration.mp3", note: "Aujourd'hui, on met le volume." },
+      { title: "Lovely Day", artist: "Bill Withers", src: "03-lovely-day.mp3", note: "Pour les matins qui commencent bien." },
+      { title: "Girl on Fire", artist: "Alicia Keys", src: "04-girl-on-fire.mp3", note: "Pour les jours où ça avance tout seul." },
+      { title: "Stand By Me", artist: "Ben E. King", src: "05-stand-by-me.mp3", note: "Là quand il faut." },
+      { title: "Dis-moi", artist: "Fally Ipupa", src: "06-dis-moi.mp3", note: "Pour finir tranquillement." }
+    ]
   },
 
   /* 06 · INDEX — 5 à 10 observations VRAIES. Tant qu'elles sont entre crochets, la section est cachée. */
