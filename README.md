@@ -1,38 +1,34 @@
-# Pour Hadja
+# Édition privée — Hadja
 
-Une expérience d’anniversaire en six séquences, pensée pour le téléphone. Site statique React + Vite, avec Framer Motion et canvas-confetti.
+Site statique « magazine privé », déployé automatiquement sur GitHub Pages à chaque `git push`.
 
-## Lancer le projet
+## 1. Ajouter tes photos et ta musique
+- **Photos** (déjà dans le dossier : 19) : pour en ajouter, copie-les dans le dossier `photos/` **sans les renommer**.
+  Elles sont triées par ordre alphabétique (les numéros sont dans l'ordre naturel : IMG_2 avant IMG_10).
+  - la **1re** = photo de couverture (affichée en noir et blanc). Pour en choisir une autre : `cover.index` dans `content.js` (0 = la 1re, 1 = la 2e…).
+  - les autres = section « Fragments ».
+  - Les fichiers HEIC (iPhone) ne sont pas lus : exporte-les en JPG.
+- **Musique** (optionnel) : ajoute uniquement des fichiers audio que tu as le droit de publier dans `audio/`, puis décris-les dans `playlist.tracks` de `content.js`
+  (le `src` doit être le nom exact du fichier). Sans mp3, la section et les boutons de son disparaissent.
 
-```bash
-npm install
-npm run dev
+## 2. Écrire les textes
+Tout est dans **`content.js`** :
+- une valeur vide `""` ou entre crochets `"[...]"` n'est pas affichée ;
+- `*mot*` met un mot en italique ;
+- légendes des photos : `fragments.captions` (une phrase très courte par photo, dans l'ordre) ;
+- section « Index » : remplace les 5 lignes entre crochets par 5 observations vraies sur Hadja, elles apparaîtront.
+
+Couleurs : variables en haut de `css/style.css`.
+
+## 3. Publier avec GitHub Actions
+1. Crée un dépôt GitHub et envoie-y tout le contenu de ce dossier (branche `main`).
+2. Sur GitHub : **Settings → Pages → Build and deployment → Source : GitHub Actions**.
+3. Chaque push sur `main` lance le workflow `.github/workflows/deploy.yml` (onglet **Actions**).
+4. Le lien est affiché à la fin du déploiement : `https://TON-PSEUDO.github.io/NOM-DU-DEPOT/`.
+
+## Tester sur ton ordinateur (optionnel)
 ```
-
-Pour générer et prévisualiser la version de production :
-
-```bash
-npm run build
+npm install
 npm run preview
 ```
-
-## Photos et musique
-
-- Dépose les photos sans les renommer dans `src/assets/photos/`. Les extensions JPG, JPEG, PNG et WebP (majuscules ou minuscules) sont prises en charge. Elles sont triées par nom de fichier.
-- L’index `heroIndex` dans `src/data.js` choisit la photo de couverture. Les autres images des index 1 à 12 composent la galerie. À partir de l’index 13, elles forment le diaporama final. S’il n’y en a pas, celui-ci reprend les images de la galerie.
-- `captions` dans `src/data.js` accepte une légende par index ; laisse le tableau vide si tu préfères les légendes automatiques.
-- La musique est facultative : place un fichier nommé `music.mp3` dans `public/`. Elle ne commence qu’après le clic sur « Ouvrir ». Si le fichier n’est pas présent, le site reste utilisable.
-
-## Personnaliser les textes
-
-Les textes, statistiques, vœux, date, signature, options de navigation, `heroIndex` et légendes se trouvent dans `src/data.js`.
-
-## Déploiement GitHub Pages
-
-Le workflow `.github/workflows/deploy.yml` construit et publie le site à chaque push sur `main`. Pour un dépôt de projet GitHub Pages, Vite reçoit automatiquement la base `/<nom-du-dépôt>/` via la variable `SITE_BASE_PATH`.
-
-1. Envoie les fichiers sur la branche `main` de ton dépôt.
-2. Dans **Settings → Pages**, sélectionne **GitHub Actions** comme source.
-3. Dans l’onglet **Actions**, vérifie la fin du workflow **Déployer le site**. L’adresse publiée apparaît également dans **Settings → Pages**.
-
-Le site peut aussi être déployé sur Netlify ou Vercel : connecte le dépôt, utilise `npm run build` comme commande de build, et `dist` comme dossier de publication. Pour GitHub Pages, conserve le workflow fourni pour obtenir automatiquement la bonne base d’URL.
+Site privé : `noindex`, `robots.txt` et en-têtes sont en place (il reste accessible à qui a le lien).
